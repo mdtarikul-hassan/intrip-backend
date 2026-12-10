@@ -40,13 +40,13 @@ public class TripInvitation extends BaseEntity {
     private TripMemberRole proposedRole = TripMemberRole.VIEWER;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
+    @Column(name = "invitation_status",nullable = false, length = 20)
     private InvitationStatus invitationStatus = InvitationStatus.PENDING;
 
     @Column(name = "token_hash",unique = true, length = 64)
     private String tokenHash;
 
-    @Column(name = "expired_at",nullable = false)
-    private LocalDateTime expiredAt;
+    @Column(name = "expires_at",nullable = false)
+    private LocalDateTime expiresAt;
 
 }
