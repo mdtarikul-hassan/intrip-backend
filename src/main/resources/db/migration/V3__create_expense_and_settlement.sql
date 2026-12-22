@@ -1,9 +1,9 @@
-CREATE TABLE expenses(
+CREATE TABLE IF NOT EXISTS expenses(
 id BIGINT NOT NULL GENERATED ALWAYS AS IDENTITY,
 trip_id BIGINT NOT NULL,
 paid_by_id BIGINT NOT NULL,
 title VARCHAR(150) NOT NULL,
-description VAexpenseRCHAR(1000),
+description VARCHAR(1000),
 expense_category VARCHAR(30) NOT NULL,
 amount DECIMAL(12,2) NOT NULL,
 expense_date TIMESTAMP NOT NULL,
@@ -15,7 +15,7 @@ CONSTRAINT fk_expenses_paid_by FOREIGN KEY(paid_by_id) REFERENCES users(id),
 CONSTRAINT chk_expenses_amount CHECK(amount>0)
 );
 
-CREATE TABLE expense_splits(
+CREATE TABLE IF NOT EXISTS expense_splits(
 id BIGINT NOT NULL GENERATED ALWAYS AS IDENTITY,
 expense_id BIGINT NOT NULL,
 user_id BIGINT NOT NULL,
@@ -29,7 +29,7 @@ CONSTRAINT fk_expense_splits_user FOREIGN KEY(user_id) REFERENCES users(id),
 CONSTRAINT chk_expense_splits_amount CHECK(share_amount>=0)
 );
 
-CREATE TABLE settlements(
+CREATE TABLE IF NOT EXISTS settlements(
 id BIGINT NOT NULL GENERATED ALWAYS AS IDENTITY,
 trip_id BIGINT NOT NULL,
 payer_id BIGINT NOT NULL,
@@ -47,14 +47,18 @@ CONSTRAINT chk_settlements_amount CHECK(amount>0),
 CONSTRAINT chk_settlements_different_users CHECK(payer_id<>payee_id)
 );
 
-CREATE INDEX idx_expenses_trip_date
+CREATE INDEX IF NOT EXISTS idx_expenses_trip_date
 ON expenses(trip_id,expense_date);
 
-CREATE INDEX idx_expenses_paid_by
+CREATE INDEX IF NOT EXISTS idx_expenses_paid_by
 ON expenses(paid_by_id);
 
-CREATE INDEX idx_expenses_splits_user
+CREATE INDEX IF NOT EXISTS idx_expenses_splits_user
 ON expense_splits(user_id);
 
-CREATE INDEX idx_settlements_trip_date
+CREATE INDEX IF NOT EXISTS idx_settlements_trip_date
 ON settlements(trip_id,settled_at);
+
+
+--ALTER TABLE users
+--DROP COLUMN IF EXISTS profile_image;
