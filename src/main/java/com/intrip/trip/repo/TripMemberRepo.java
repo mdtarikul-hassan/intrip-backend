@@ -8,7 +8,7 @@ import java.util.Optional;
 
 public interface TripMemberRepo extends JpaRepository<TripMember, Long> {
     List<TripMember> findByTrip_Id(Long tripId);
-    List<TripMember> findByUserId(Long userId);
-    Optional<TripMember> findByTripIdAndUserId(Long tripId, Long userId);
+    List<TripMember> findByUser_Id(Long userId);
+    Optional<TripMember> findByTrip_IdAndUser_Id(Long tripId, Long userId);
     boolean existsByTrip_IdAndUser_Id(Long tripId, Long userId);
 }

@@ -24,7 +24,7 @@ public class Trip extends BaseEntity {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "owner_id", nullable = false)
-    private User owner_id;
+    private User owner;
 
     @Column(nullable = false, length = 150)
     private String title;
