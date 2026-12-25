@@ -24,3 +24,10 @@ app:
   jwt:
     secret: ${JWT_SECRET}
     expiration: ${JWT_EXPIRATION:3600000}
+
+#  initial admin-boostrap
+  admin-bootstrap:
+    enabled : ${ADMIN_BOOTSTRAP_ENABLED:false}
+    email : ${ADMIN_BOOTSTRAP_EMAIL:}
+    password : ${ADMIN_BOOTSTRAP_PASSWORD:}
+    full-name : ${ADMIN_BOOTSTRAP_FULL_NAME:InTrip Admin}

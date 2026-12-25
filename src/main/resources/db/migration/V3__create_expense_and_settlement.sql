@@ -60,5 +60,5 @@ CREATE INDEX IF NOT EXISTS idx_settlements_trip_date
 ON settlements(trip_id,settled_at);
 
 
---ALTER TABLE users
---DROP COLUMN IF EXISTS profile_image;
+ALTER TABLE users
+DROP COLUMN IF EXISTS profile_image;

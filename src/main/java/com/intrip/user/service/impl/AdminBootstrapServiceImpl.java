@@ -4,7 +4,7 @@ import com.intrip.user.entity.AccountStatus;
 import com.intrip.user.entity.Role;
 import com.intrip.user.entity.User;
 import com.intrip.user.repo.UserRepo;
-import com.intrip.user.service.AdminBoostrapService;
+import com.intrip.user.service.AdminBootstrapService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -12,7 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
-public class AdminBoostrapServiceImpl implements AdminBoostrapService {
+public class AdminBootstrapServiceImpl implements AdminBootstrapService {
 
     private final UserRepo userRepo;
     private final PasswordEncoder passwordEncoder;
